@@ -38,6 +38,8 @@ Nach einer Pause holt der Tracker die verpasste Zeit beim nächsten Start nach, 
 python -m unittest
 ```
 
+Auf GitHub laufen die Tests bei jedem Push und Pull Request automatisch mit Python 3.11, 3.13 und 3.14 (`.github/workflows/tests.yml`).
+
 ## Aufbau
 
 | Datei | Aufgabe |
@@ -58,7 +60,6 @@ python -m unittest
 
 ## Geplant
 
-- GitHub Actions für die Tests
 - Deployment auf AWS (Lambda mit Zeitplan, Datenbank, S3 und CloudFront)
 
 Datenquelle: Deutsche Bahn, OpenBoards API. Laut Produktseite gelten die [Nutzungsbedingungen der Web-Bahnhofstafel](http://www.bahnhof.de/bahnhof-de/nutzungsbedingungen_wbt.html). Vor einer Veröffentlichung der Daten prüfen.

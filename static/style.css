@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --text: #0b0b0b;
+  --muted: #52514e;
+  --grid: #e1e0d9;
+  --bar: #2a78d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --text: #ffffff;
+    --muted: #c3c2b7;
+    --grid: #2c2c2a;
+    --bar: #3987e5;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 { margin: 0; font-size: 26px; }
+h2 { margin: 0 0 16px; font-size: 16px; }
+.muted { color: var(--muted); }
+
+.notice {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--grid);
+  border-radius: 999px;
+}
+
+[hidden] { display: none; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.tile, .card {
+  background: var(--surface);
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.tile strong { display: block; font-size: 28px; }
+
+.card {
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 220px;
+  padding-top: 20px;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  cursor: default;
+}
+
+.plot {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(--grid);
+}
+
+.bar {
+  width: 100%;
+  max-width: 28px;
+  background: var(--bar);
+  border-radius: 4px 4px 0 0;
+}
+
+.column:hover .bar, .column:focus .bar { opacity: 0.75; }
+.value, .label { font-size: 12px; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--grid);
+  font-variant-numeric: tabular-nums;
+}
+
+th { color: var(--muted); font-weight: 500; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--muted); }

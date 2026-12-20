@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verspätungs-Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="station">Verspätungs-Tracker</h1>
+      <p id="period" class="muted"></p>
+      <p id="demo" class="notice" hidden>Demodaten: Diese Zahlen sind erfunden.</p>
+      <p id="status" class="notice" hidden></p>
+    </header>
+
+    <section class="tiles">
+      <div class="tile"><span class="muted">Abfahrten</span><strong id="count">–</strong></div>
+      <div class="tile"><span class="muted">Pünktlich</span><strong id="punctual">–</strong></div>
+      <div class="tile"><span class="muted">Ø Verspätung</span><strong id="average">–</strong></div>
+      <div class="tile"><span class="muted">Ausfälle</span><strong id="cancelled">–</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Ø Verspätung in Minuten nach Uhrzeit</h2>
+      <div id="chart" class="chart"></div>
+      <p id="tooltip" class="muted" aria-live="polite">Fahre über einen Balken für Details.</p>
+      <details>
+        <summary>Als Tabelle</summary>
+        <table>
+          <thead><tr><th>Stunde</th><th>Abfahrten</th><th>Ø Minuten</th><th>Pünktlich</th></tr></thead>
+          <tbody id="hours"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Linien, unzuverlässigste zuerst</h2>
+      <table>
+        <thead><tr><th>Linie</th><th>Abfahrten</th><th>Ø Minuten</th><th>Pünktlich</th><th>Ausfälle</th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Letzte Verspätungen und Ausfälle</h2>
+      <table>
+        <thead><tr><th>Geplant</th><th>Linie</th><th>Ziel</th><th>Status</th></tr></thead>
+        <tbody id="latest"></tbody>
+      </table>
+    </section>
+
+    <footer class="muted">Pünktlich heißt weniger als 6 Minuten Verspätung. Datenquelle: Deutsche Bahn, OpenBoards API.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
